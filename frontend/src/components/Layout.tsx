@@ -15,7 +15,7 @@ export function Layout({ children }: { children: ReactNode }) {
       )}
       {USE_LOCAL_DATA && (
         <div role="note" className="border-b border-teal-200 bg-teal-50 px-4 py-2 text-center text-sm text-teal-950">
-          Four real Beaumont permit cases · PAL50 includes a labeled sample answer; the other cases have notice summaries. General document search is not connected yet.
+          Four real Beaumont permit cases · PAL50 includes a labeled sample answer; the other cases have notice summaries. Sample answers are available without API calls; optional live answers use the class demo service.
         </div>
       )}
       <header className="border-b border-slate-200 bg-white">

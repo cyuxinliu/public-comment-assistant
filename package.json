@@ -1,0 +1,21 @@
+{
+  "name": "public-comment-assistant",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "frontend"
+  ],
+  "engines": {
+    "node": ">=24.15.0 <25"
+  },
+  "scripts": {
+    "build": "npm run build --workspace frontend && npm run check:server",
+    "test": "npm test --workspace frontend",
+    "lint": "npm run lint --workspace frontend",
+    "check:server": "tsc -p tsconfig.server.json"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "typescript": "~7.0.2"
+  }
+}

@@ -5,8 +5,8 @@ import { MOCK_SCENARIOS, type MockScenario } from '../../mocks/answers'
 import type { AIAnswer, Permit, SearchScope } from '../../types'
 import { AnswerCard, AnswerLoading } from '../evidence/AnswerCard'
 import { ErrorState } from '../ui/States'
-import { useApiKey } from '../../answer/apiKey'
-import { ApiKeyPanel } from './ApiKeyPanel'
+import { useDemoCode } from '../../answer/demoAccess'
+import { DemoAccessPanel } from './DemoAccessPanel'
 import { btnPrimary } from '../ui/buttonStyles'
 
 const SCOPES: { value: SearchScope; label: string; hint: string }[] = [
@@ -25,9 +25,9 @@ export function QuestionBox({ permit }: { permit: Permit }) {
   const [state, setState] = useState<AskState>({ status: 'idle' })
   const ctrl = useRef<AbortController | null>(null)
   const ids = useId()
-  const apiKey = useApiKey()
-  /** Local data without the user's own key: only the labeled sample answer is available. */
-  const sampleOnly = USE_LOCAL_DATA && !apiKey
+  const demoCode = useDemoCode()
+  /** Live calls use a project-owned server key, gated by a class code. */
+  const sampleOnly = USE_LOCAL_DATA && !demoCode
 
   const resultRef = useRef<HTMLDivElement>(null)
 
@@ -73,7 +73,7 @@ export function QuestionBox({ permit }: { permit: Permit }) {
 
   return (
     <div>
-      {USE_LOCAL_DATA && <div className="mb-4"><ApiKeyPanel /></div>}
+      {USE_LOCAL_DATA && <div className="mb-4"><DemoAccessPanel /></div>}
       <form onSubmit={onSubmit} className="space-y-4">
         <fieldset>
           <legend className="text-sm font-medium text-slate-800">{sampleOnly ? 'Include documents from' : 'Search in'}</legend>
@@ -95,6 +95,7 @@ export function QuestionBox({ permit }: { permit: Permit }) {
           <textarea
             id={`${ids}-q`}
             rows={3}
+            maxLength={1000}
             value={question}
             onChange={(e) => setQuestion(e.target.value)}
             onKeyDown={(e) => {
@@ -112,7 +113,7 @@ export function QuestionBox({ permit }: { permit: Permit }) {
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="text-xs text-slate-500">{sampleOnly ? 'Sample answer only. Try the example question, or add your API key above for live answers.' : 'Answers come only from the documents loaded for this permit. Check each excerpt against the original.'}</p>
+          <p className="text-xs text-slate-500">{sampleOnly ? 'Sample answer only. Try the example question.' : 'Answers come only from the documents loaded for this permit. Check each excerpt against the original.'}</p>
           <button type="submit" className={btnPrimary} disabled={!question.trim() || state.status === 'loading'}>
             {state.status === 'loading' ? 'Loading…' : sampleOnly ? 'View sample answer' : 'Ask'}
           </button>

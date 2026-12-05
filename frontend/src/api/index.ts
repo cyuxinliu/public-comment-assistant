@@ -2,15 +2,14 @@
  * API service layer. Components import `api` from here and never call fetch directly.
  *
  * - By default, load the verified shared JSON locally. Questions get live answers when the
- *   user has entered their own Anthropic API key (answer/), else one labeled sample answer.
+ *   class demo code is supplied for the server endpoint, else one labeled sample answer.
  * - VITE_USE_MOCKS=true explicitly enables fictional development fixtures.
  * - With VITE_API_BASE_URL set, calls go to the endpoints in docs/api-contract.md.
  */
 import { mockAnswer, type MockScenario } from '../mocks/answers'
 import { mockPermits } from '../mocks/permits'
 import { localAnswer, localPermits } from './local'
-import { getApiKey } from '../answer/apiKey'
-import { answerQuestion } from '../answer/pipeline'
+import { getDemoCode } from '../answer/demoAccess'
 import type { AIAnswer, AnswerStatus, AskRequest, Permit, PermitSummary } from '../types'
 
 const BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/+$/, '')
@@ -131,12 +130,16 @@ const localApi: PermitApi = {
   async ask(req, signal) {
     const permit = localPermits.find(p => p.id === req.permitId)
     if (!permit) throw new ApiError('Permit not found.', 404)
-    // Live answers only with the user's own key; otherwise the labeled sample.
-    const key = getApiKey()
-    if (!key) return localAnswer(permit, req)
-    // Load the SDK only when someone actually asks with a key.
-    const { createClaudeCaller } = await import('../answer/claude')
-    return answerQuestion(permit, req, createClaudeCaller(key), signal)
+    const code = getDemoCode()
+    if (!code) return localAnswer(permit, req)
+    const res = await fetch('/api/answer', {
+      method: 'POST', signal,
+      headers: { 'Content-Type': 'application/json', 'X-Demo-Code': code },
+      body: JSON.stringify({ permitId: req.permitId, question: req.question, scope: req.scope }),
+    })
+    const body = await res.json()
+    if (!res.ok) throw new ApiError(body?.error?.message || 'Live answers are unavailable.', res.status)
+    return assertAnswer(body)
   },
 }
 

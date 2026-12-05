@@ -26,17 +26,11 @@ PAL50 is the complete case; the three additional cases are labeled Summary only
 and provide official notices with unverified current comment status/deadlines.
 The list, detail page, original source links and citation cards share that JSON.
 
-**Live answers use the viewer's own Anthropic API key (bring your own key).** The
-question box shows a key field. Once a key is entered, questions go from the browser
-straight to the Anthropic API (`claude-opus-5-5`) and are billed to that person's
-account. The project never holds or pays for a key, and nothing is hosted server-side.
-The key is kept in memory, or in `sessionStorage` if the user ticks "Remember until I
-close this tab". It is never written to `localStorage` or sent anywhere but Anthropic.
-Because the key sits in the browser, use a key with a spend limit, and remove it from
-shared demo machines (**Remove key**).
-
-Without a key, the NOx example returns the labeled **Sample answer**, with exact
-excerpts looked up by source and passage IDs, as before.
+**Class demo:** the default labeled sample answer makes no model API calls. Optional
+live answers use a project-owned key on a Vercel Function and a private class code;
+visitors do not supply API keys. See [deployment instructions](../docs/deployment.md)
+for activation, expiry, costs, and provider spending controls. No project key is
+bundled into the browser. Live answers are limited to the complete PAL50 case.
 
 ### How an answer is produced (Component 3, `src/answer/`)
 
@@ -46,7 +40,7 @@ excerpts looked up by source and passage IDs, as before.
 2. `prompt.ts`: instructions (answer only from passages, keep limits and reported
    emissions apart, never invent a deadline, attribute viewpoints) plus the
    passages, tagged with `sourceId`, `passageId`, locator and `emissionsKind`.
-3. `claude.ts`: one Messages API call with structured output (`schema.ts`). The
+3. `claude.ts`: a Messages API call with structured output (`schema.ts`). The
    model returns a status, a short answer and passage IDs, not quoted text.
 4. `ground.ts`: drop citations that don't resolve to an in-scope passage, copy each
    excerpt, locator and emissions label from the record, and downgrade the status
@@ -64,7 +58,7 @@ leave `VITE_USE_MOCKS=false`. Endpoints are in `../docs/api-contract.md`.
 |---|---|
 | `src/types/` | `Permit`, `Facility`, `Document`, `Viewpoint`, `AIAnswer`, `Citation` |
 | `src/api/` | Service layer — the only place that talks to the backend; switches mock ↔ local ↔ HTTP |
-| `src/answer/` | Component 3: retrieval, prompt, browser Claude call with the user's key, grounding |
+| `src/answer/` | Component 3: retrieval, prompt, Claude caller (server in the deployed class demo), grounding |
 | `eval/` | Test questions for Component 3 against the live model (`npm run eval`) |
 | `src/mocks/` | Mock permit records + mock answer generator (not a RAG pipeline) |
 | `src/lib/` | Comment-status rules, citation formatting, copy-to-clipboard |
@@ -79,12 +73,11 @@ leave `VITE_USE_MOCKS=false`. Endpoints are in `../docs/api-contract.md`.
 2. Confirm closed comment status, the final-action link and **Deadline unverified**.
 3. Review the official notice, technical review, history and attributed 2017 concern.
 4. Choose **This permit** or **Both**, select the NOx example, then **View sample answer**.
-   For a live answer, paste your own API key first; the button changes to **Ask**.
-5. Confirm the answer says the existing NOx cap does not increase. Without a key it is
-   labeled Sample; with a key it is a live answer whose citations come from the record.
+   For an enabled live demo, enter the private class code first; the button changes to **Ask**.
+5. Confirm the answer says the existing NOx cap does not increase. In sample mode it is
+   labeled Sample; with authorized live mode it is a live answer whose citations come from the record.
 6. Open the original technical review, check p. 1, then copy an excerpt and citation.
 7. Choose **Facility history** to see the scope limitation.
 
-For static hosting, build with `npm run build`, publish `dist`, and configure SPA
-routes to fall back to `index.html`. The shared JSON is bundled into the build;
-no separate data server or API environment variable is required for this preview.
+For deployment, use the repository root and its `vercel.json`, not the frontend
+subdirectory. See `../docs/deployment.md`. The shared JSON is bundled into the build.
