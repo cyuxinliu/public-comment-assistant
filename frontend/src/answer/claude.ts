@@ -3,8 +3,8 @@
  * stays on Vercel. The legacy browser/evaluation caller remains available to tools.
  */
 import Anthropic from '@anthropic-ai/sdk'
-import type { CallModel } from './pipeline'
-import { MODEL_ANSWER_SCHEMA } from './schema'
+import type { CallModel } from './pipeline.js'
+import { MODEL_ANSWER_SCHEMA } from './schema.js'
 
 export const MODEL = 'claude-opus-5-5'
 

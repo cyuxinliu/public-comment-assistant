@@ -1,5 +1,5 @@
 import type { IncomingMessage, ServerResponse } from 'node:http'
-import { handleAnswer } from '../server/answer'
+import { handleAnswer } from '../server/answer.js'
 
 export default async function handler(req: IncomingMessage & { body?: unknown }, res: ServerResponse) {
   res.setHeader('Cache-Control', 'no-store')
@@ -14,7 +14,7 @@ export default async function handler(req: IncomingMessage & { body?: unknown },
     return
   }
   const result = await handleAnswer(req.method ?? '', body, code, process.env, async (key, model) => {
-    const { createClaudeCaller } = await import('../frontend/src/answer/claude')
+    const { createClaudeCaller } = await import('../frontend/src/answer/claude.js')
     return createClaudeCaller(key, { server: true, model })
   })
   res.statusCode = result.status

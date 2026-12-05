@@ -1,5 +1,5 @@
-import { scopeLabel } from '../lib/labels'
-import type { AskRequest, Document, Permit, SearchScope } from '../types'
+import { scopeLabel } from '../lib/labels.js'
+import type { AskRequest, Document, Permit, SearchScope } from '../types/index.js'
 
 const searchScopeLabel: Record<SearchScope, string> = { ...scopeLabel, both: 'Both' }
 

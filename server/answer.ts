@@ -1,7 +1,7 @@
 import { timingSafeEqual } from 'node:crypto'
-import pal50 from '../data/permits/exxonmobil-beaumont-pal50-renewal.json'
-import { answerQuestion, type CallModel } from '../frontend/src/answer/pipeline'
-import type { AskRequest, Permit } from '../frontend/src/types'
+import pal50 from '../data/permits/exxonmobil-beaumont-pal50-renewal.json' with { type: 'json' }
+import { answerQuestion, type CallModel } from '../frontend/src/answer/pipeline.js'
+import type { AskRequest, Permit } from '../frontend/src/types/index.js'
 
 export type DemoEnv = Record<string, string | undefined>
 export function liveEnabled(env: DemoEnv, now = Date.now()) {

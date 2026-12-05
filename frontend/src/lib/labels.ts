@@ -1,4 +1,4 @@
-import type { DocumentType, SourceScope, SpeakerRole } from '../types'
+import type { DocumentType, SourceScope, SpeakerRole } from '../types/index.js'
 
 export const scopeLabel: Record<SourceScope, string> = {
   permit: 'This permit',

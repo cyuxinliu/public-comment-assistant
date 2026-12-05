@@ -1,5 +1,5 @@
-import type { AIAnswer, AnswerStatus, AskRequest, Citation, Document } from '../types'
-import type { ModelAnswer } from './schema'
+import type { AIAnswer, AnswerStatus, AskRequest, Citation, Document } from '../types/index.js'
+import type { ModelAnswer } from './schema.js'
 
 const STATUSES: AnswerStatus[] = ['answered', 'insufficient_evidence', 'no_evidence', 'needs_clarification']
 const str = (v: unknown) => (typeof v === 'string' && v.trim() ? v.trim() : undefined)

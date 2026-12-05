@@ -1,4 +1,4 @@
-import type { AnswerStatus } from '../types'
+import type { AnswerStatus } from '../types/index.js'
 
 /**
  * What the model must return (enforced with structured outputs).

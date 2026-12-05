@@ -1,7 +1,7 @@
-import type { AIAnswer, AskRequest, Permit } from '../types'
-import { groundAnswer, parseModelAnswer } from './ground'
-import { buildUserMessage, SYSTEM_PROMPT } from './prompt'
-import { retrieve } from './retrieve'
+import type { AIAnswer, AskRequest, Permit } from '../types/index.js'
+import { groundAnswer, parseModelAnswer } from './ground.js'
+import { buildUserMessage, SYSTEM_PROMPT } from './prompt.js'
+import { retrieve } from './retrieve.js'
 
 export interface ModelPrompt {
   system: string

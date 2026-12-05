@@ -1,4 +1,4 @@
-import type { Document, Permit, SearchScope } from '../types'
+import type { Document, Permit, SearchScope } from '../types/index.js'
 
 /**
  * Pick the documents the model may read for this question.
