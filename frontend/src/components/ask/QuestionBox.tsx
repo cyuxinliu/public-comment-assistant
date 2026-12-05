@@ -113,7 +113,7 @@ export function QuestionBox({ permit }: { permit: Permit }) {
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="text-xs text-slate-500">{sampleOnly ? 'Sample answer only. Try the example question.' : 'Answers come only from the documents loaded for this permit. Check each excerpt against the original.'}</p>
+          <p className="text-xs text-slate-500">{sampleOnly ? 'This example uses a prewritten answer supported by the loaded sources.' : 'Answers come only from the documents loaded for this permit. Check each excerpt against the original.'}</p>
           <button type="submit" className={btnPrimary} disabled={!question.trim() || state.status === 'loading'}>
             {state.status === 'loading' ? 'Loading…' : sampleOnly ? 'View sample answer' : 'Ask'}
           </button>

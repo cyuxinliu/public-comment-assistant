@@ -42,7 +42,7 @@ describe('project-paid class demo', () => {
     expect(posted[1]?.headers).toMatchObject({ 'X-Demo-Code': CODE })
     expect(JSON.parse(posted[1]?.body as string)).toEqual({ permitId: localPermits[0].id, question: DEMO_QUESTION, scope: 'both' })
     expect(sessionStorage.getItem('pca.demoCode')).toBeNull()
-    await user.click(screen.getByRole('button', { name: 'Use free sample instead' }))
+    await user.click(screen.getByRole('button', { name: 'Use sample answer instead' }))
     expect(screen.getByRole('button', { name: 'View sample answer' })).toBeInTheDocument()
   })
 
